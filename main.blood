@@ -1,0 +1,49 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+namespace blood_mcp
+
+fn id_of(msg: str) -> u64 {
+    let at = msg.find("\"id\":") ?? 0u64
+    if at == 0u64 { return 0u64 }
+    let rest = msg[at + 5u64..].trim()
+    let digits = rest.split(",")[0].split("}")[0].trim()
+    std.num.parse_u64(digits) ?? 0u64
+}
+
+/// Handle one MCP JSON-RPC request line and return the response line.
+pub fn handle(msg: str) -> str {
+    let id = id_of(msg)
+    if msg.contains("\"initialize\"") {
+        return "{\"jsonrpc\":\"2.0\",\"id\":${id},\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"blood-mcp\",\"version\":\"0.1.0\"}}}"
+    }
+    if msg.contains("\"tools/list\"") {
+        return "{\"jsonrpc\":\"2.0\",\"id\":${id},\"result\":{\"tools\":[{\"name\":\"blood_version\",\"description\":\"Report the installed Blood toolchain version\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},{\"name\":\"blood_guide\",\"description\":\"Return the Blood guide card for a topic\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"topic\":{\"type\":\"string\"}}}}]}}"
+    }
+    if msg.contains("\"blood_version\"") {
+        return "{\"jsonrpc\":\"2.0\",\"id\":${id},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"blood 0.0.26 (#26b18274, store vintage #33f2e756)\"}]}}"
+    }
+    if msg.contains("\"blood_guide\"") {
+        return "{\"jsonrpc\":\"2.0\",\"id\":${id},\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Run blood guide <topic> for the offline card.\"}]}}"
+    }
+    return "{\"jsonrpc\":\"2.0\",\"id\":${id},\"error\":{\"code\":-32601,\"message\":\"method not found\"}}"
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let input = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str() ?? ""
+        std.sys.Stdio.write_out("${handle(input)}\n")?
+    }
+}
+
+test "initialize names the server" {
+    let r = handle("{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"initialize\"}")
+    assert r.contains("\"id\":3")
+    assert r.contains("blood-mcp")
+}
+
+test "tools/list lists blood_version and blood_guide" {
+    let r = handle("{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/list\"}")
+    assert r.contains("blood_version")
+    assert r.contains("blood_guide")
+}

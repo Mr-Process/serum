@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="serum — An MCP JSON-RPC server in one function.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#031614"/>
+      <stop offset="1" stop-color="#072a26"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="220" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="220" fill="url(#bg)"/>
+    <g fill="none" stroke="#2dd4bf" opacity=".3" stroke-width="2"><circle cx="1200" cy="220" r="40"/><circle cx="1200" cy="220" r="86"/><circle cx="1200" cy="220" r="132"/><circle cx="1200" cy="220" r="178"/><circle cx="1200" cy="220" r="224"/><circle cx="1200" cy="220" r="270"/><circle cx="1200" cy="220" r="316"/><circle cx="1200" cy="220" r="362"/><circle cx="1200" cy="220" r="408"/></g>
+    <g transform="translate(48,54) scale(1.0)">
+      <rect width="112" height="112" rx="26" fill="#031614"/>
+      <rect x="2" y="2" width="108" height="108" rx="24" fill="none" stroke="#2dd4bf" stroke-width="2" opacity=".35"/>
+      <path d="M56 20 C56 20 30 52 30 68 a26 26 0 0 0 52 0 C82 52 56 20 56 20 z" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linejoin="round"/><circle cx="48" cy="66" r="5" fill="#2dd4bf"/>
+    </g>
+    <text x="196" y="112" fill="#ffffff" font-size="66" font-weight="700" font-family="Menlo, Monaco, Consolas, monospace">serum</text>
+    <text x="200" y="158" fill="#ccfbf1" font-size="22" font-family="-apple-system, Helvetica, Arial, sans-serif">An MCP JSON-RPC server in one function.</text>
+    <text x="200" y="190" fill="#2dd4bf" font-size="13" font-family="Menlo, Monaco, Consolas, monospace" letter-spacing="2">BLOOD 0.0.26 · MIT · v0.1.0</text>
+  </g>
+</svg>
